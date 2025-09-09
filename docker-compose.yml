@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:6-alpine
+    container_name: payroll_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes # Enable AOF for basic persistence across restarts
+    volumes:
+      - redis_data:/data # Persist Redis data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile.backend
+    container_name: payroll_backend
+    ports:
+      - "8000:8000"
+    environment:
+      # These variables are loaded into the backend container from its .env file
+      # Ensure you have a .env file in the backend/ directory
+      - SECRET_KEY=${SECRET_KEY}
+      - REDIS_HOST=redis
+      - REDIS_PORT=${REDIS_PORT}
+    depends_on:
+      - redis
+    # Mount the backend code for live reloading during development (optional, remove for production build)
+    # volumes:
+    #   - ./backend:/app/backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../Dockerfile.frontend
+    container_name: payroll_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # These variables are passed to the frontend build process
+      # Ensure you have a .env file in the frontend/ directory
+      - VITE_API_URL=${VITE_API_URL}
+      - VITE_WS_URL=${VITE_WS_URL}
+    depends_on:
+      - backend
+
+volumes:
+  redis_data:

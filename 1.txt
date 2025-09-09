@@ -1,0 +1,124 @@
+Full Stack Developer Internship – Demo Assignment
+Objective
+The goal of this assignment is to evaluate your full-stack development skills across frontend, backend, database, and deployment. You will be given the opportunity to choose one project topic, build it end-to-end, and demonstrate your ability to take ownership of product development.
+Note: Only candidates who successfully build and submit the demo project (at least MVP) will be shortlisted for the internship.
+
+Topics (Choose Any 1)
+1. Resume Platform
+MVP (Must-Have):
+Secure Login/Signup (email + password).
+Resume Builder Form (personal details, education, experience, skills).
+Save multiple resume versions.
+Dashboard to view, edit, and manage resumes.
+Download resume as basic PDF.
+Optional (Good-to-Have):
+Multiple PDF templates.
+Rich text editing in resume sections.
+Shareable public resume link.
+Profile picture upload.
+
+2. Payroll Management System
+MVP (Must-Have):
+Login/Signup with Admin & Employee roles.
+Admin: Create/Update Salary Slips.
+Employee: Submit monthly expenses.
+Dashboard: View salary slips & expense history (simple table).
+Optional (Good-to-Have):
+Charts for salary & expense history.
+Expense approval/rejection workflow.
+Notifications (email or in-app).
+Export salary slips as PDF.
+
+3. Referral Platform
+MVP (Must-Have):
+Secure Login/Signup.
+Profile creation (personal, education, employment).
+Post job referrals (title, company, description, status).
+Dashboard: Show profile details & posted referrals.
+Optional (Good-to-Have):
+Search/filter referrals.
+Referral status tracking (pending/accepted/closed).
+Public referral feed.
+Basic messaging between referrer & candidate.
+
+Sample API Specification
+Authentication (Common)
+POST /auth/signup → Register new user.
+POST /auth/login → Login & return token.
+GET /auth/me → Get current user profile.
+
+
+Resume Platform
+POST /resume → Create new resume version.
+GET /resume → Get all resumes.
+PUT /resume/{id} → Update resume.
+DELETE /resume/{id} → Delete resume.
+
+
+Payroll Management System
+Admin Endpoints:
+POST /salary-slip → Create salary slip.
+PUT /salary-slip/{id} → Update salary slip.
+
+
+Employee Endpoints:
+GET /salary-slip → View own salary slips.
+POST /expense → Submit expense.
+GET /expense → View own expense history.
+
+
+Referral Platform
+POST /profile → Create/Update profile.
+GET /profile → View profile.
+POST /referral → Create referral.
+GET /referral → List referrals.
+PUT /referral/{id} → Update referral.
+DELETE /referral/{id} → Delete referral.
+
+
+
+Technical Requirements
+Frontend: React + TailwindCSS / Material UI (responsive forms & dashboards)
+Backend: FastAPI (Python) – implement API endpoints above
+Database: Redis – store user data & entities
+Bonus:
+Docker & Docker Compose
+Role-based authentication (Admin/User)
+Redis Pub/Sub for notifications/events
+
+
+Alternative Tech Stack:
+If you are not comfortable with the above stack, you may choose your own stack (any frontend + backend + database).
+Important: In your submission, clearly mention why you chose your tech stack and how it fits the project requirements.
+
+Submission Guidelines
+Push project to GitHub with the following structure:
+
+ /frontend → Frontend code  
+/backend  → Backend code  
+README.md → Setup instructions + approach explanation + tech stack justification
+Include setup instructions and demo login in README.
+Timeline: 5 days from assignment date
+Submit: GitHub repo link
+
+Demo Login (Mandatory for Submission)
+All candidates must seed a demo user for evaluation:
+Email: hire-me@anshumat.org
+Password: HireMe@2025!
+This user must be available so reviewers can log in and test the application without creating a new account.
+
+Evaluation Criteria
+MVP features fully functional.
+Proper implementation of sample API endpoints.
+Clean code structure & best practices.
+UI/UX clarity & responsiveness.
+Bonus points for optional features, Docker, and role-based auth.
+Documentation quality including tech stack justification.
+Punctuality & ownership in submission.
+
+ This assignment simulates a real-world project environment. Treat it as if you are building a live product. Only candidates who successfully deliver the MVP demo will be considered for the internship.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+my project choice is : payroll management system.
+Make the project with as less files/folders as possible.And fulfill all its criteria. Make this project 100 out of 100 thing.
